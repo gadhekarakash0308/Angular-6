@@ -1,0 +1,76 @@
+<div class='search-fiter-form'>
+  <div class='row'>
+    <div class='col-md-3'>
+      <mat-form-field class="input-full-width">
+        <input matInput [matDatepicker]="fromDate" placeholder="From" [(ngModel)]="searchFilter.FromDate">
+        <mat-datepicker-toggle matSuffix [for]="fromDate"></mat-datepicker-toggle>
+        <mat-datepicker #fromDate startView="year" [startAt]="startDate"></mat-datepicker>
+      </mat-form-field>
+    </div>
+    <div class='col-md-3'>
+      <mat-form-field class="input-full-width">
+        <input matInput [matDatepicker]="toDate" placeholder="To Date" [(ngModel)]="searchFilter.ToDate">
+        <mat-datepicker-toggle matSuffix [for]="toDate"></mat-datepicker-toggle>
+        <mat-datepicker #toDate startView="year" [startAt]="startDate"></mat-datepicker>
+      </mat-form-field>
+    </div>
+    <!-- <div class='col-md-3'>
+      <mat-form-field class="input-full-width">
+        <input matInput [(ngModel)]="searchFilter.nameofVisitor" placeholder="CName" autocomplete="off">
+      </mat-form-field>
+    </div> -->
+    <div class='col-md-3'>
+      <mat-form-field class="input-full-width">
+        <mat-select placeholder="Vehicle Name" [(ngModel)]="searchFilter.vehicle">
+          <mat-option>None</mat-option>
+          <mat-option *ngFor="let vehicle of vehicleAdded" [value]="vehicle">{{vehicle.model.model}}</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+  </div>
+  <div class='row'>
+    <div class='col-md-6'>
+      <button style="height: auto; margin: 14px 5px;" class="btn btn-sm btn-primary download-report" (click)="searchVisitor()"
+        matTooltip="Search Filter" matTooltipPosition="right">
+            <span class="glyphicon glyphicon-search"></span> Search
+          </button>
+    </div>
+  </div>
+
+</div>
+<div class='download-print'>
+  <button style="height: auto; margin: 14px 5px;" class="btn btn-sm btn-primary download-report" (click)="downloadReport()"
+    matTooltip="Download Report CSV" matTooltipPosition="right">
+        <span class="glyphicon glyphicon-download"></span>
+      </button>
+  <button style="height: auto; margin: 14px 5px;" class="btn btn-sm btn-primary download-report" (click)="onBtPrint()" matTooltip="Download Report PDF"
+    matTooltipPosition="right">
+          <span class="glyphicon glyphicon-print"></span>
+      </button>
+</div>
+<table id="table" #table style="display: none;">
+  <thead>
+    <tr>
+      <th *ngFor="let column of this.columns">{{column}}</th>       
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor = "let row of this.rowData">      
+      <td>{{row.customerId}}</td>
+      <td>{{row.vehicle.number}}</td>
+      <td>{{row.washId}}</td>
+      <td>{{row.cleanedAt  | date: 'dd-MM-yyyy hh:mm a'}}</td>
+      <td>{{row.cleanedBy}}</td>
+      <td>{{row.vehicle.subscriptionId}}</td>
+      <td>{{row.vehicle.totalRemainingWash}}</td>
+      <td>{{row.amount}}</td>
+      <td>{{row.modifiedBy}}</td>
+    </tr>
+  </tbody>
+</table>
+
+<ag-grid-angular #gridWrap style="width: 100%; height: 400px;" id="gridWrap" class="ag-theme-balham gridWrap" [enableSorting]="true"
+  [enableFilter]="true" [rowData]="rowData" [columnDefs]="columnDefs" [enableColResize]="true"
+  [animateRows]="true"
+  [toolPanelSuppressSideButtons]="true" [groupUseEntireRow]="true" (gridReady)="onGridReady($event)">
+</ag-grid-angular>

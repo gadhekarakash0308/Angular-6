@@ -1,0 +1,27 @@
+form {
+    padding: 25px;
+    border: 1px solid #ddd;
+    background: #fff;
+}
+
+.table{
+    border: 1px solid #ddd;
+    background: #fff; 
+}
+
+.space {
+    margin-top: 16px;
+    margin-left: 1%;
+  }
+
+  .bottom{
+    background: bottom;
+  }
+
+  .total {
+    color: #4acc7e;
+    font-size: 23px;
+  }
+  .subscribePlanColor{
+    color: black;
+  }

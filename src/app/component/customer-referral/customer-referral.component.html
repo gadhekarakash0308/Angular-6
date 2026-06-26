@@ -1,0 +1,51 @@
+<div class="container">
+  <div class="row">
+    <div class="col-md-4">
+      <form [formGroup]="referralForm">
+        <h5 class="red" *ngIf="error">{{error}}</h5>
+        <div class="row">
+          <div class="form-group col-md-12">
+            <label for="referralName">Referral Name</label>
+            <input type="text" formControlName="referralName" placeholder="eg. Robin Martin" class="form-control"
+              [ngClass]="{ 'is-invalid': submitted && formValue.referralName.errors }" />
+            <div *ngIf="submitted && formValue.referralName.errors" class="invalid-feedback">
+              <div *ngIf="formValue.referralName.errors.required">Name is required</div>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="form-group col-md-12">
+            <label for="referralEmail">Referal Email</label>
+            <input type="email" formControlName="referralEmail" class="form-control"
+              [ngClass]="{ 'is-invalid': submitted && formValue.referralEmail.errors }"
+              placeholder="eg. robin@xyz.com" />
+            <div *ngIf="submitted && formValue.referralEmail.errors" class="invalid-feedback">
+              <div *ngIf="formValue.referralEmail.errors.required">Emial id is required</div>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="form-group col-md-12">
+            <label for="referralContact"> Referral Contact</label>
+            <input type="tel" formControlName="referralContact" class="form-control"
+              [ngClass]="{ 'is-invalid': submitted && formValue.referralContact.errors }" maxlength="10"
+              placeholder="eg. 9898989898" />
+            <div *ngIf="submitted && formValue.referralContact.errors" class="invalid-feedback">
+              <div *ngIf="formValue.referralContact.errors.required">Contact is required</div>
+              <div *ngIf="formValue.referralContact.errors.minlength">Contact number should be atleast 10 digit</div>
+              <div *ngIf="formValue.referralContact.errors.maxlength">Contact number should not be greater than 10 digit
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="form-group col-md-12">
+            <button class="btn btn-primary btn-sm" (click)="referral()">Referral</button>
+          </div>
+        </div>
+        <span class="green">{{ this.notify}}</span>
+      </form>
+    </div>
+    <div class="col-md-4"></div>
+  </div>
+</div>

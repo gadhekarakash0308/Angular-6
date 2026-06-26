@@ -1,0 +1,18 @@
+<div id='donut-today' style="display: block; height:400px;width:400px;padding: 55px 0 0 0;
+border: 1px solid #c1c1c1;">
+  <canvas baseChart
+    [data]="doughnutChartData"
+    [labels]="doughnutChartLabels"
+    [chartType]="doughnutChartType"
+    [options]="doughnutChartOptions"
+    [colors]="donutColors"
+    (chartHover)="chartHovered($event)"
+    (chartClick)="chartClicked($event)"
+  >
+  </canvas>
+  <div class="total">
+    <label for="">Total:</label>
+    <span>{{this.total}}</span>
+  </div>
+  
+</div>

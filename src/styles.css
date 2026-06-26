@@ -1,0 +1,94 @@
+/* You can add global styles to this file, and also import other style files */
+@import "~@angular/material/prebuilt-themes/indigo-pink.css";
+/* @import "~@angular/material/fontapi/fontapi.css"; */
+@import '../node_modules/bootstrap/dist/css/bootstrap.min.css';
+@import "~ag-grid/dist/styles/ag-grid.css";
+@import "~ag-grid/dist/styles/ag-theme-balham.css";
+@import "../node_modules/angular-calendar/css/angular-calendar.css";
+ 
+body{
+
+    background-image: url(app/images/bg-img2.png);
+    background-size: 100%;
+} 
+
+@media print {
+    title {
+      visibility: hidden;
+    }
+
+    .no-print{
+        display: none !important;
+    }
+
+    @page {
+        size: auto;   /* auto is the current printer page size */
+        margin: 0mm;  /* this affects the margin in the printer settings */
+    }
+
+    #print-visitor * {
+      visibility: visible;
+    }
+
+    #print-visitor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      border: 1px solid #000 !important;
+      padding: 5px !important;
+    }    
+  }        
+
+/* .container{
+    padding: 20px;
+} */
+
+.red {
+    color: #980e0e;
+}
+
+.green {
+    color: #008000;
+}
+
+.custom-select.is-invalid, .form-control.is-invalid, .was-validated .custom-select:invalid, .was-validated .form-control:invalid {
+    border-color: #dc3545;
+}
+
+.custom-select.is-invalid~.invalid-feedback, .custom-select.is-invalid~.invalid-tooltip, .form-control.is-invalid~.invalid-feedback, .form-control.is-invalid~.invalid-tooltip, .was-validated .custom-select:invalid~.invalid-feedback, .was-validated .custom-select:invalid~.invalid-tooltip, .was-validated .form-control:invalid~.invalid-feedback, .was-validated .form-control:invalid~.invalid-tooltip {
+    display: block;
+}
+
+.invalid-feedback {
+    display: none;
+    width: 100%;
+    margin-top: .25rem;
+    font-size: 80%;
+    color: #dc3545;
+}
+
+a {
+    cursor: pointer;
+}
+
+.heading-label {
+    padding: 30px 50px;
+    display: inline-block;
+}
+
+.creative-banner{
+    position: relative;
+    overflow: hidden;
+    height: 100%;
+    background: linear-gradient(220deg, #4a62ff 0%, #871fff 100%);
+  }
+
+  .card{
+    border: none;
+    box-shadow: 0 0 50px 0 rgba(0, 0, 0, .05);
+    border-radius: .5rem;
+  }
+
+  .text-center{
+    text-align: center!important;
+  }

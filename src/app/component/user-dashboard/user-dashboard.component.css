@@ -1,0 +1,24 @@
+table {
+    width: 100%;
+}
+  
+th.mat-sort-header-sorted {
+  color: black;
+}
+
+.btn-squared-default {     
+    font-size:13px;
+    padding: 20px;
+    margin: 10px;
+    min-width: 19%;
+}
+
+.btn-squared-default i {
+  font-size: 62px;
+  margin: 18px 0 10px 0;
+}
+
+.nofound{
+  color: black;
+  margin-left:1%;
+}

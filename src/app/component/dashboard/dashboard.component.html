@@ -1,0 +1,216 @@
+<nav class="navbar navbar-inverse">
+    <div class="container-fluid">
+        <div class="navbar-header">
+            <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#myNavbar">
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </button>
+            <a class="navbar-brand" routerLink="user"><img src="app/images/logo.png"
+                    style="position: relative; top: -12px;" width="100px" /></a>
+        </div>
+        <div class="collapse navbar-collapse" id="myNavbar">
+            <ul class="nav navbar-nav">
+                <li class="active"><a routerLink="user"><span class="glyphicon glyphicon-home"></span></a></li>
+                <li class="dropdown"><a routerLink="profile">Profile</a></li>
+                <li class="dropdown">
+                    <a class="dropdown-toggle" data-toggle="dropdown">Plan
+                        <span class="caret"></span></a>
+                    <ul class="dropdown-menu">
+                        <li><a routerLink="my-plan">My Plan</a></li>
+                        <li><a routerLink="cleaner">View Cleaner</a></li>
+                        <li><a routerLink="customer-feedback">Feedback</a></li>
+                        <li><a routerLink="report">Report</a></li>
+                        <li><a routerLink="customer-referral">Referral</a></li>
+                    </ul>
+                </li>
+                <li><a data-placement="top" data-toggle="modal" data-target="#wallet" (click)="getWallet()">Wallet</a>
+                    <div class="modal fade" id="wallet" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+                        aria-hidden="true">
+                        <div class="modal-dialog" role="document">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="exampleModalLabel">Wallet Details</h5>
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                        <span aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="row">
+                                        <div style="background-color: aquamarine; text-align: center; ">
+                                            <h4>
+                                                <img src="app/images/wallet1.jpg" alt="wallet" style="height: 100px;
+                                                width: 90px;    
+                                                margin-top: inherit;" />
+                                            </h4>
+                                            <div class='wallet'>
+                                                <h3>{{this.walletInfo.walletAmount}} Rs </h3>
+                                                <button class="btn btn-primary btn-sm"
+                                                    (click)="this.history = true">History</button>
+                                            </div>
+                                            <div *ngIf="this.history">
+                                                <div class="history" *ngFor="let wallet of this.walletInfo.transaction">
+                                                    <div class="row">
+                                                        <div class="col-md-4">
+                                                            Transantion Id
+                                                        </div>
+                                                        <div class="col-md-4">
+                                                            <strong>{{wallet.transactionId}}</strong>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-md-4">
+                                                            Amount
+                                                        </div>
+                                                        <div class="col-md-4">
+                                                            <strong>{{wallet.amount}}</strong>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-md-4">
+                                                            Time
+                                                        </div>
+                                                        <div class="col-md-4">
+                                                            <strong>{{wallet.transactionTime | date: 'dd-MM-yyyy
+                                                                hh:mm'}}</strong>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-md-4">
+                                                            Modified By
+                                                        </div>
+                                                        <div class="col-md-4">
+                                                            <strong>{{wallet.modifiedBy}}</strong>
+                                                        </div>
+
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-md-4">
+                                                            Transantion Type
+                                                        </div>
+                                                        <div class="col-md-4">
+                                                            <strong>{{wallet.transactionType}}</strong>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-md-4">
+                                                            Subscription Id
+                                                        </div>
+                                                        <div class="col-md-4">
+                                                            <strong>{{wallet.subscriptionId}}</strong>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-md-4">
+                                                            Comment
+                                                        </div>
+                                                        <div class="col-md-4">
+                                                            <strong>{{wallet.comment}}</strong>
+                                                        </div>
+                                                    </div>
+                                                    <hr>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-primary btn-sm"
+                                        data-dismiss="modal">Close</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <div class="modal fade" id="exampleModalPassword" tabindex="-1" role="dialog"
+                        aria-labelledby="exampleModalLabel" aria-hidden="true">
+                        <div class="modal-dialog" role="document">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h4 class="modal-title" id="exampleModalLabel">Change Password Model
+                                    </h4>
+                                </div>
+                                <div class="modal-body">
+                                    <label class="lable">New Password</label>
+                                    <input type="password" class="form-control" placeholder="********"
+                                        [(ngModel)]="Password"><br>
+                                    <button class="btn btn-primary" (click)="newPassword()">Save</button>
+                                    <button type="button" class="btn btn-primary marginbtn"
+                                        data-dismiss="modal">Close</button>
+                                    <span class="green">{{this.notify}}</span><br>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li class="dropdown">
+                    <a class="dropdown-toggle" data-toggle="dropdown">Terms
+                        <span class="caret"></span></a>
+                    <ul class="dropdown-menu">
+                        <li><a routerLink="javascript:void(0)">Policy</a></li>
+                        <li><a routerLink="about-carcuro">About Us</a></li>
+                        <li><a routerLink="javascript:void(0)">Contact Us</a></li>
+                    </ul>
+                </li>
+            </ul>
+            <ul class="nav navbar-nav navbar-right login-user">
+                <li class="dropdown">
+                    <a class="dropdown-toggle" data-toggle="dropdown" (click)="notification()">
+                        <span class="glyphicon glyphicon-bell"></span>
+                        <span class="caret"></span>
+                    </a>
+                    <ul class="dropdown-menu" style="width: 300px; padding: 5px;overflow: auto;height: 500px;">
+                        <li *ngFor="let notifyObj of notifyList">
+                            <h5>{{notifyObj.message}}</h5>
+                            <div><i>{{notifyObj.date | date: 'short'}}</i></div>
+                            <hr>
+                        </li>
+                        <hr>
+                    </ul>
+                </li>
+            </ul>
+            <ul class="nav navbar-nav navbar-right login-user">
+                <li class="dropdown">
+                    <a class="dropdown-toggle" data-toggle="dropdown">
+                        <span class="glyphicon glyphicon-user"></span>
+                        <span class="caret"></span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a href="javascript:void(0)">
+                                <span class="glyphicon glyphicon-user"></span>{{this.user.name}}
+                            </a>
+                        </li>
+                        <li>
+                            <a data-placement="top" title="Chane Password" data-toggle="modal" (click)="clear()"
+                                data-target="#exampleModalPassword"><span
+                                    class="glyphicon glyphicon-pencil"></span>Change
+                                Password</a>
+                        </li>
+                        <li>
+                            <a (click)="logout()">
+                                <span class="glyphicon glyphicon-off">
+                                </span>Logout
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+<div>
+    <router-outlet></router-outlet>
+</div>
+<div class="app-footer">
+    <div class="secondary-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4"></div>
+                <div class="col-md-4"></div>
+                <div class="col-md-4"></div>
+            </div>
+        </div>
+    </div>
+</div>

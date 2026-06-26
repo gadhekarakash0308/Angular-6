@@ -1,0 +1,17 @@
+form {
+    margin: 0 auto;
+    padding: 50px;
+    border: 1px solid #414241;
+    background: #fff;
+    width: 90%;
+}
+
+table {
+    margin-left: 158px;
+    width: 77% !important;
+}
+
+.space {
+  margin-top: 16px;
+  margin-left: 1%;
+}

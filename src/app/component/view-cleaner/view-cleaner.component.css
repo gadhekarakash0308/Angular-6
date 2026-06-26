@@ -1,0 +1,6 @@
+ul.rating_ul{
+    list-style: none;
+}
+ul.rating_ul li{
+    display: inline;padding: 5px;
+}

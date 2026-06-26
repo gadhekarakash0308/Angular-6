@@ -1,0 +1,86 @@
+<ul class="nav nav-pills">  
+  <li *ngFor="let tab of tabs" role="presentation" ><button class='btn btn-default' [ngClass]="{'btn-primary': tab == currentTab}" (click) = "tabClicked(tab)">{{tab}}</button></li>
+</ul>
+<div class="container">
+<div *ngIf="currentTab ==='Create'" class="row">    
+        <h5 class="red"  *ngIf="error">{{error}}</h5>
+        <h5 class="green"  *ngIf="notify">{{notify}}</h5>
+      <div class="col-3">
+        <mat-form-field class="input-full-width">
+            <input matInput [(ngModel)]="user.username"  placeholder="User Name" required autocomplete="off">
+        </mat-form-field>
+      </div>
+      <div class="col-3">
+          <mat-form-field class="input-full-width">
+              <input matInput [(ngModel)]="user.password" type='password'  placeholder="Password" required autocomplete="off">
+          </mat-form-field>
+      </div>
+      <div class="col-3">
+        <mat-form-field class="input-full-width">
+            <input matInput [(ngModel)]="user.cpassword" type='password'  placeholder="Confirm Password" required autocomplete="off">
+        </mat-form-field>
+      </div>
+      <div class="col-3">
+          <mat-form-field class="input-full-width">
+              <input matInput [(ngModel)]="user.name"  placeholder="Name" required autocomplete="off">
+          </mat-form-field>
+      </div>
+      <div class="col-3">
+        <mat-form-field class="input-full-width">
+            <input matInput [(ngModel)]="user.vehicleNumber"  placeholder="Vehicle Number" autocomplete="off">
+        </mat-form-field>
+      </div>
+      
+      <div class="col-3">
+          <mat-form-field class="input-full-width">
+              <mat-select placeholder="User Role" [(ngModel)]="user.role" required [compareWith]="getDataService.compareObjects">
+                  <mat-option>None</mat-option>
+                  <mat-option *ngFor="let roles of role" [value]="roles">{{roles}}</mat-option>
+              </mat-select>
+          </mat-form-field>
+      </div>
+      <div class="col-3">
+        <button class="btn btn-warning btn-sm" (click) = "createUser()">Create</button>
+      </div>
+</div>
+<div *ngIf="currentTab ==='View'">  
+  <ag-grid-angular 
+    style="width: 100%; height: 400px;" 
+    class="ag-theme-balham"
+    [enableSorting]="true"
+    [enableFilter]="true"
+    [rowData]="rowData" 
+    [columnDefs]="columnDefs"
+    [enableColResize]="true"
+    [pagination]="true"
+    [paginationAutoPageSize]="true">
+  </ag-grid-angular>
+</div>
+<div *ngIf="currentTab ==='Email'" class="row">    
+        <h5 class="red"  *ngIf="error">{{error}}</h5>
+        <h5 class="green"  *ngIf="notify">{{notify}}</h5>
+      <div class="col-3">
+        <mat-form-field class="input-full-width">
+            <input matInput [(ngModel)]="user.username"  placeholder="User Name" required autocomplete="off">
+        </mat-form-field>
+      </div>
+      <div class="col-3">
+          <mat-form-field class="input-full-width">
+              <input matInput [(ngModel)]="user.password" type='password'  placeholder="Password" required autocomplete="off">
+          </mat-form-field>
+      </div>
+      <div class="col-3">
+        <mat-form-field class="input-full-width">
+            <input matInput [(ngModel)]="user.cpassword" type='password'  placeholder="Confirm Password" required autocomplete="off">
+        </mat-form-field>
+      </div>
+      <div class="col-3">
+          <mat-form-field class="input-full-width">
+              <input matInput [(ngModel)]="user.name"  placeholder="Name" required autocomplete="off">
+          </mat-form-field>
+      </div>      
+      <div class="col-3">
+        <button class="btn btn-warning btn-sm" (click) = "createUser()">Submit</button>
+      </div>
+</div>
+</div>

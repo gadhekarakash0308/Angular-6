@@ -1,0 +1,20 @@
+form {
+    padding: 30px;
+    background:#fff;
+    border: 1px solid #759c73;
+    margin-bottom: 10px;
+  }
+  
+  .space {
+    margin-top: 16px;
+    margin-left: 1%;
+  }
+  
+  .table{
+    background-color: #fff;
+  }
+  
+  .nofound{
+    color:black;
+  }
+  

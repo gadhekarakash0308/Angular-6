@@ -1,0 +1,118 @@
+<!-- <span class="heading-label">
+  <a class="btn btn-warning btn-md" data-toggle="collapse" href="#collapseExample" role="button" aria-expanded="true"
+    aria-controls="collapseExample">
+    User Profile
+  </a>
+</span> -->
+<!-- <div class="collapse" id="collapseExample"> -->
+  <!-- <div class="card card-body"> -->
+    <div class="container">
+      <form [formGroup]="updateForm" (ngSubmit)="setCustomerInfo()">
+        <h5 class="red" *ngIf="error">{{error}}</h5>
+        <h5 class="green" *ngIf="notify">{{notify}}</h5>
+        <div class="row profile">
+          <div class="col-md-2">
+            <img [src]="this.fileurl" width="100" height="100" (click)="file.click()" /><br>
+            <input type="file" name="profile" (change)="uploadImage($event)" #file style="visibility:hidden" />
+            <button class="btn btn-primary btn-sm" type="submit" (click)="uploadFileToUrl()">Upload Picture</button>
+          </div>
+          <div class="col-md-5">
+            <h3><label>User Profile</label></h3>
+          </div>
+        </div>
+        <div class="row">
+          <div class="form-group col-md-4">
+            <label for="name">Name</label>
+            <input type="text" formControlName="name" class="form-control" placeholder="Enter Name"
+              [ngClass]="{ 'is-invalid': submitted && profileValue.name.errors }" />
+            <div *ngIf="submitted && profileValue.name.errors" class="invalid-feedback">
+              <div *ngIf="profileValue.name.errors.required">Name is required</div>
+            </div>
+          </div>
+          <div class="form-group col-md-4">
+            <label for="username">Email</label>
+            <input type="text" formControlName="username" class="form-control" disabled />
+          </div>
+          <div class="form-group col-md-4">
+            <label for="contact">Contact</label>
+            <input type="tel" formControlName="contact" class="form-control"
+              [ngClass]="{ 'is-invalid': submitted && profileValue.contact.errors }" />
+            <div *ngIf="submitted && profileValue.contact.errors" class="invalid-feedback">
+              <div *ngIf="profileValue.contact.errors.required">contact Number is required</div>
+            </div>
+          </div>
+        </div>
+        <div formGroupName="address">
+          <div class="row">
+            <div class="form-group col-md-4">
+              <label for="houseNumber">House Number</label>
+              <input type="text" formControlName="houseNumber" class="form-control" placeholder="eg. A9001"
+                 />
+              <!-- <div *ngIf="submitted && profileValue.houseNumber.errors" class="invalid-feedback">
+                <div *ngIf="profileValue.houseNumber.errors.required">House Number is required</div>
+              </div> -->
+            </div>
+            <div class="form-group col-md-4">
+              <label for="city">City Name</label>
+              <select class="form-control" type="text" formControlName="city" (change)="changeCity($event)"
+                [compareWith]="compareFn">
+                <option *ngFor="let cityObj of obj.city" [ngValue]="cityObj">
+                  {{cityObj.city}}
+                </option>
+              </select>
+              <!-- <div *ngIf="submitted && profileValue.city.errors" class="invalid-feedback">
+                <div *ngIf="profileValue.city.errors.required">city is required</div>
+              </div> -->
+            </div>
+            <div class="form-group col-md-4">
+              <label for="area">Area</label>
+              <select class="form-control" type="text" formControlName="area" (change)="changeArea($event)"
+                [compareWith]="compareFn">
+                <option *ngFor="let areaObj of area" [ngValue]="areaObj">
+                  {{areaObj.area}}
+                </option>
+              </select>
+             <!--  <div *ngIf="submitted && profileValue.area.errors" class="invalid-feedback">
+                <div *ngIf="profileValue.area.errors.required">Area is required</div>
+              </div> -->
+            </div>
+          </div>
+          <div class="row">
+            <div class="form-group col-md-4">
+              <label for="society">Society</label>
+              <select class="form-control" type="text" formControlName="society" [compareWith]="compareFn" (change)="changeSociety($event)">
+                <option *ngFor="let societyObj of society" [ngValue]="societyObj">
+                  {{societyObj.society}}
+                </option>
+              </select>
+              <!-- <div *ngIf="submitted && profileValue.society.errors" class="invalid-feedback">
+                <div *ngIf="profileValue.society.errors.required">Society is required</div>
+              </div> -->
+            </div>
+            <div class="form-group col-md-4">
+              <label for="landmark">Landmark</label>
+              <input type="text" formControlName="landmark" class="form-control" placeholder="eg. Nr DSK School" />              
+            </div>
+            <div class="form-group col-md-4">
+              <label for="parkingNumber">Parking Number</label>
+              <input type="text" formControlName="parkingNumber" class="form-control" placeholder="eg. A9001" />              
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="form-group col-md-4">
+            <label for="gpsLocation">GPS location {{gpsLocation}}</label>            
+            <a [href]="gpsLocation" target="_blank">Click to See Map</a>            
+          </div>
+        </div>
+        <div class="row" style="margin-top: 16px;margin-left: 0%;">
+          <button class="btn btn-primary btn-sm" type="submit">Update</button>
+        </div>
+        <div class="row" style="margin-top: 16px;margin-left: 0%;">
+          <h5 class="green" *ngIf="notify">{{notify}}</h5>
+        </div>
+        
+      </form>
+    </div>
+ <!--  </div> -->
+<!-- </div> -->

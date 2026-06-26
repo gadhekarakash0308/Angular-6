@@ -1,0 +1,67 @@
+<div class="container">
+    <div class="row">
+        <div class="col-md-6">
+            <mat-form-field class="input-full-width">
+                <input matInput [(ngModel)]="user.username"  placeholder="User Name" required autocomplete="off" disabled>
+            </mat-form-field>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6">
+            <mat-form-field class="input-full-width">
+                <input matInput [(ngModel)]="user.empId"  placeholder="Employee Id" required autocomplete="off" disabled>
+            </mat-form-field>
+        </div>
+    </div>            
+        
+    <div class="row">
+        <div class="col-md-3">
+            <mat-form-field class="input-full-width">
+                <input matInput [(ngModel)]="user.name"  placeholder="Name" required autocomplete="off" [disabled]="!isdisabled">
+            </mat-form-field>
+        </div>     
+    </div>
+    <div class="row">
+        <div class="col-md-6" *ngIf="user.role != 'superadmin'">
+            <mat-form-field class="input-full-width">
+                <mat-select placeholder="User Role" [(ngModel)]="user.role" required [disabled]="!isdisabled">
+                    <mat-option>None</mat-option>
+                    <mat-option *ngFor="let roles of this.manageuser.role" [value]="roles">{{roles}}</mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+    </div>          
+    <div class="row">
+        <div class="col-md-6">
+            <mat-form-field class="input-full-width">
+                <input matInput [(ngModel)]="user.password" type="password" placeholder="Password" required autocomplete="off" [disabled]="!isdisabled">
+            </mat-form-field>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-md-3">
+        <mat-form-field class="input-full-width">
+            <input matInput [(ngModel)]="user.modifiedBy" placeholder="Modified By"  required autocomplete="off" disabled>
+        </mat-form-field>
+        </div>
+    </div>
+    
+
+    <div class="row">
+        <div class="col-md-3" *ngIf="!isdisabled">
+            <button class="btn btn-primary btn-sm" (click) = "isdisabled = !isdisabled">Edit</button>
+        </div>          
+        <div class="col-md-3" *ngIf="isdisabled">
+            <button class="btn btn-success btn-sm" (click) = "onUpdate()">Update</button>
+        </div>
+        <div class="col-md-3" *ngIf="isdisabled">
+            <button class="btn btn-success btn-sm" (click) = "isdisabled = !isdisabled">Cancel</button>
+        </div>
+        <div class="col-md-3">
+            <button class="btn btn-primary btn-sm" (click) = "onDelete()">Delete</button>
+        </div>
+    </div>    
+        
+</div>
+

@@ -1,0 +1,87 @@
+<div class="conatiner">
+    <div *ngIf="!cleanerInfo.name">
+        <h2>No Cleaner Allocated</h2>
+    </div>
+    <div class="row" *ngIf="cleanerInfo.name && cleanerInfo.empId">
+        <p style="margin: 10px 124px 10px;">
+            Cleaner Details
+        </p>
+        <div style="background-color: #fff; text-align: center; ">
+                <div class="history">
+                    <div class="row">
+                        <div class="col-md-4"></div>
+                        <div class="col-md-4">
+                            <img [src]="cleanerInfo.image" alt="" width="100" style="border-radius:30px">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4">
+                            Cleaner Name
+                        </div>
+                        <div class="col-md-4">
+                            <strong>{{cleanerInfo.name}}</strong>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4">
+                            Cleaner Id
+                        </div>
+                        <div class="col-md-4">
+                            <strong>{{cleanerInfo.empId}}</strong>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4">
+                            Contact
+                        </div>
+                        <div class="col-md-4">
+                            <strong>{{cleanerInfo.contact}}</strong>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4">
+                            Email
+                        </div>
+                        <div class="col-md-4">
+                            <strong>{{cleanerInfo.email}}</strong>
+                        </div>
+
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4">
+                            Role
+                        </div>
+                        <div class="col-md-4">
+                            <strong>{{cleanerInfo.role}}</strong>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4">
+                            Rating
+                        </div>
+                        <div class="col-md-4">
+                            <button class="btn btn-warning btn-small">{{cleanerInfo.rating}}</button>
+                        </div>
+                    </div>
+                    <hr>
+                </div>
+        </div>
+    </div>
+
+    <div class="row" *ngIf="cleanerInfo.name && cleanerInfo.empId">
+        <div class="col-md-4">
+            <ul class="rating_ul">
+                <li><button class="btn btn-primary btn-small" (click)=getValue(1)>1</button></li>
+                <li><button class="btn btn-primary btn-small" (click)=getValue(2)>2</button></li>
+                <li><button class="btn btn-primary btn-small" (click)=getValue(3)>3</button></li>
+                <li><button class="btn btn-primary btn-small" (click)=getValue(4)>4</button></li>
+                <li><button class="btn btn-primary btn-small" (click)=getValue(5)>5</button></li>
+            </ul>
+        </div>
+        <div class="col-md-4">
+            <h5 class="red" *ngIf="error">{{error}}</h5>
+            <h5 class="green" *ngIf="notify">{{notify}}</h5>
+            <button class="btn btn-primary" (click)=rate()>Rate Cleaner</button>
+        </div>
+    </div>
+</div>

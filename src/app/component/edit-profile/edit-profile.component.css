@@ -1,0 +1,14 @@
+form {
+    padding: 30px;
+    background:#fff;
+    border: 1px solid #759c73;
+    margin-bottom: 10px;
+}
+
+.profile {
+    padding: 15px 0 40px 0px;
+}
+
+.profile img {
+    border-radius: 30px;
+}

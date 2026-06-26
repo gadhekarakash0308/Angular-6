@@ -1,0 +1,59 @@
+<div class="container text-xs-center">
+    <!-- <div class="row">
+        <div class="col-lg-12">
+            <div id="myCarousel" class="carousel slide" data-ride="carousel">
+                Indicators
+                <ol class="carousel-indicators">
+                    <li data-target="#myCarousel" data-slide-to="0" class="active"></li>
+                    <li data-target="#myCarousel" data-slide-to="1"></li>
+                    <li data-target="#myCarousel" data-slide-to="2"></li>
+                </ol>
+                Wrapper for slides
+                <div class="carousel-inner">
+                    <div class="item active">
+                        <img src="app/images/car1.jpg" alt="Los Angeles" style="width:100%; height: 300px;">
+                        <div class="carousel-caption">
+                            <h3>Car Curo</h3>
+                            <p>LA is always so much fun!</p>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <img src="app/images/car2.jpg" alt="Chicago" style="width:100%; height: 300px">
+                        <div class="carousel-caption">
+                            <h3>Car Curo</h3>
+                            <p>Thank you, Chicago!</p>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <img src="app/images/car3.jpg" alt="New York" style="width:100%; height: 300px;">
+                        <div class="carousel-caption">
+                            <h3>Car Curo</h3>
+                            <p>We love the Big Apple!</p>
+                        </div>
+                    </div>
+                </div>
+                Left and right controls
+                <a class="left carousel-control" href="#myCarousel" data-slide="prev">
+                    <span class="glyphicon glyphicon-chevron-left"></span>
+                    <span class="sr-only">Previous</span>
+                </a>
+                <a class="right carousel-control" href="#myCarousel" data-slide="next">
+                    <span class="glyphicon glyphicon-chevron-right"></span>
+                    <span class="sr-only">Next</span>
+                </a>
+            </div>
+        </div>
+    </div>  -->
+    <div class="row">
+        <div class="col-lg-12">
+            <h2 class="nofound">Car Washing Plans</h2>
+            <div *ngFor="let dashboardView of dashboard" class="btn btn-squared-default btn-primary"
+                (click)="routePlan(dashboardView)">
+                <i class="glyphicon glyphicon-sort-by-attributes-alt"></i><br>
+                <p>
+                    {{dashboardView.type | titlecase}}
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

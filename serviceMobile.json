@@ -1,0 +1,40 @@
+{
+  "project_info": {
+    "project_number": "46805666599",
+    "firebase_url": "https://car-app-b6023.firebaseio.com",
+    "project_id": "car-app-b6023",
+    "storage_bucket": "car-app-b6023.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:46805666599:android:3c8db7237dfd797f",
+        "android_client_info": {
+          "package_name": "com.example.aparna.customercarcuroproject"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "46805666599-bjognboie4to1bariimourtdach6sae3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDbeHIluygLjlYR4H8ZRT0ysppGVlBLxuc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "46805666599-bjognboie4to1bariimourtdach6sae3.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,11 @@
+.total{
+    margin: 25px 25%;font-size: 20px;
+}
+
+.total label{
+    padding: 0 2%;    
+}
+
+.total span{
+    background: #2dc4dc; padding: 0 4px;
+}

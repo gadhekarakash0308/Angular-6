@@ -1,0 +1,34 @@
+<div class="container">
+  <div class="row">
+    <!--  <div class="col-md-4">
+    </div> -->
+    <div>
+      <form>
+        <div class="row">
+          <!-- <div class="form-group col-md-12">
+            <h2 data-fontsize="18" data-lineheight="24">Your Name (required)<br> <span
+                class="wpcf7-form-control-wrap your-name"><input type="text" name="your-name" value="" size="40"
+                  class="wpcf7-form-control wpcf7-text wpcf7-validates-as-required" aria-required="true"
+                  aria-invalid="false"></span></h2>
+          </div> -->
+        </div>
+        <div class="row">
+          <div class="form-group col-md-12">
+            <label for="time">Any Suggestions / Advice / Scope of Improvements/ Complaints
+              you would like to write for us? ( We love our critics too.)</label><br>
+            <span class="wpcf7-form-control-wrap textarea-303">
+              <textarea name="textarea-303" [(ngModel)] = "feedback" cols="80" rows="4" class="wpcf7-form-control wpcf7-textarea" aria-invalid="false"></textarea>
+            </span>
+          </div>
+        </div>
+        <div class="row">
+          <div class="form-group col-md-12">
+              <h5 class="red" *ngIf="error">{{error}}</h5>
+              <h5 class="green" *ngIf="notify">{{notify}}</h5>
+            <button class="btn btn-success" (click) = "sendFeedback()"> Send</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

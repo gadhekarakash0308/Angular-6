@@ -1,0 +1,74 @@
+<div class="container">
+  <div class="row">
+    <div class="col-md-4"></div>
+    <div class="col-md-4">
+      <div *ngIf="isOTPNotActive">
+        <form [formGroup]="loginForm" (ngSubmit)="submit()">
+          <h5 class="red" *ngIf="error">{{error}}</h5>
+          <div class="row">
+            <div class="form-group col-md-12">
+              <label for="username">User Name(Email)</label>
+              <input type="text" formControlName="username" placeholder="eg. robin@xyz.com" name="username"
+                class="form-control" [ngClass]="{ 'is-invalid': submitted && formValue.username.errors }" />
+              <div *ngIf="submitted && formValue.username.errors" class="invalid-feedback">
+                <div *ngIf="formValue.username.errors.required">Username is required</div>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="form-group col-md-12">
+              <label for="password">Password</label>
+              <input type="password" formControlName="password" placeholder="******" name="password"
+                class="form-control" [ngClass]="{ 'is-invalid': submitted && formValue.password.errors }" />
+              <div *ngIf="submitted && formValue.password.errors" class="invalid-feedback">
+                <div *ngIf="formValue.password.errors.required">Password is required</div>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="form-group col-md-12">
+              <button class="btn btn-primary btn-sm" type="submit">Login</button>
+              <a style="margin-left: 4%" [routerLink]="['/signup']">Register</a>
+              <a style="margin-left: 4%" (click)="forgeotPW()">Forgot Password</a>
+              <!-- <a style="margin-left: 4%" [routerLink]="['/resetOtp']">Forgot Password</a> -->
+             <!--  <a style="margin-left: 4%" [routerLink]="['/confirmPassword']">Password</a> -->
+            </div>
+          </div>
+        </form>
+      </div>
+      <div *ngIf="!isOTPNotActive">
+        <form [formGroup]="forgotPW">
+          <h5 class="red" *ngIf="error">{{error}}</h5>
+          <h5 class="green" *ngIf="notify">{{notify}}</h5>
+          <div class="row">
+            <div class="form-group col-md-12">
+              <label for="email">Enter Email</label>
+              <input type="email" class="form-control" formControlName="email" placeholder="eg. abc@gmail.com"
+              class="form-control" [ngClass]="{ 'is-invalid': submittedOtp && formValuereset.email.errors }" />
+              <div *ngIf="submittedOtp && formValuereset.email.errors" class="invalid-feedback">
+                <div *ngIf="formValuereset.email.errors.required">Username is required</div>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="form-group col-md-12">
+              <label for="number">Enter Number</label>
+              <input type="text" class="form-control" formControlName="number" placeholder="eg. 0000000000" 
+              class="form-control" [ngClass]="{ 'is-invalid': submittedOtp && formValuereset.number.errors }" />
+              <div *ngIf="submittedOtp && formValuereset.number.errors" class="invalid-feedback">
+                <div *ngIf="formValuereset.number.errors.required">Number is required</div>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="form-group col-md-12">
+              <button class="btn btn-primary btn-sm" (click)="resetOtp()">Send</button>
+              <a style="margin-left: 4%" (click)="back()">Back</a>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+    <div class="col-md-4"></div>
+  </div>
+</div>

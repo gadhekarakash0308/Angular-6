@@ -1,0 +1,75 @@
+<div class="container">
+  <div class="row">
+    <div class="col-md-4"></div>
+    <div class="col-md-4"> 
+      <div *ngIf="isOTPNotActive">
+        <form [formGroup]="registerForm" (ngSubmit)="register()">
+            <h5 class="red" *ngIf="error">{{error}}</h5>
+          <div class="row">
+            <div class="form-group col-md-12">
+                <label for="name">Name</label>
+                <input type="text" formControlName="name" placeholder="eg. Robin Martin" class="form-control" [ngClass]="{ 'is-invalid': submitted && formValue.name.errors }"/>
+                <div *ngIf="submitted && formValue.name.errors" class="invalid-feedback">
+                  <div *ngIf="formValue.name.errors.required">Name is required</div>
+              </div>
+              </div>
+          </div>
+          <div class="row">
+            <div class="form-group col-md-12">
+              <label for="username">User Name(Email)</label>
+              <input type="email" formControlName="username" class="form-control"  [ngClass]="{ 'is-invalid': submitted && formValue.username.errors }" placeholder="eg. robin@xyz.com"/>
+              <div *ngIf="submitted && formValue.username.errors" class="invalid-feedback">
+                <div *ngIf="formValue.username.errors.required">Username is required</div>
+            </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="form-group col-md-12">
+              <label for="customerNumber">Contact Number</label>
+              <input type="tel" formControlName="customerNumber" class="form-control" [ngClass]="{ 'is-invalid': submitted && formValue.customerNumber.errors }" maxlength="10" placeholder="eg. 9898989898"/>
+              <div *ngIf="submitted && formValue.customerNumber.errors" class="invalid-feedback">
+                <div *ngIf="formValue.customerNumber.errors.required">Contact is required</div>
+                <div *ngIf="formValue.customerNumber.errors.minlength">Contact number should be atleast 10 digit</div>
+                <div *ngIf="formValue.customerNumber.errors.maxlength">Contact number should not be greater than 10 digit</div>
+            </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="form-group col-md-12">
+              <label for="password">Password</label>
+              <input type="password" formControlName="password" placeholder="******" class="form-control" [ngClass]="{ 'is-invalid': submitted && formValue.password.errors }"  />
+              <div *ngIf="submitted && formValue.password.errors" class="invalid-feedback">
+                <div *ngIf="formValue.password.errors.required">Password is required</div>
+                <div *ngIf="formValue.password.errors.minlength">Password must be at least 6 characters</div>
+            </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="form-group col-md-12">
+              <button class="btn btn-primary btn-sm" type="submit">Register</button>
+              <a style="margin-left: 4%" [routerLink]="['/login']">Cancel</a>
+            </div>
+          </div>
+        </form>
+      </div>     
+      <div *ngIf="!isOTPNotActive">
+        <form [formGroup]="otpForm" (ngSubmit)="submit()">
+            <h5 class="red" *ngIf="error">{{error}}</h5>
+            <h5 class="green" *ngIf="notify">{{notify}}</h5>
+        <div class="row">
+          <div class="form-group col-md-12">
+            <label for="otp">Enter OTP</label>
+            <input type="text" class="form-control" formControlName="otp" placeholder=""/>
+          </div>
+        </div>
+        <div class="row" >
+          <div class="form-group col-md-12">
+            <button class="btn btn-primary btn-sm" type="submit">Confirm</button>
+            <a style="margin-left: 4%" (click)="register()">Resend OTP</a>
+          </div>
+        </div> 
+      </form>           
+      </div>
+      </div>
+  </div>
+</div>

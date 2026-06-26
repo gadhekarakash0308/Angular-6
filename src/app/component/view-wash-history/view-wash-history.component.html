@@ -1,0 +1,79 @@
+<h2>
+  Vehicle Wash History
+</h2>
+<div class="row">
+  <div style="background-color: aquamarine; text-align: center; ">
+    <h4>
+      <img src="app/images/wallet1.jpg" alt="wallet" style="height: 100px;
+          width: 90px; margin-top: inherit;" />
+    </h4>
+    <div class='wallet' *ngIf="history.length < 1">
+      <h3>No History Found </h3>
+    </div>
+    <div>
+      <div class="history" *ngFor="let historyObj of history">
+        <div class="row">
+          <div class="col-md-4">
+            Vehicle Number
+          </div>
+          <div class="col-md-4">
+            <strong>{{historyObj.vehicle.number}}</strong>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-4">
+            Amount
+          </div>
+          <div class="col-md-4">
+            <strong>{{historyObj.amount}}</strong>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-4">
+            Subscription Id
+          </div>
+          <div class="col-md-4">
+            <strong>{{historyObj.vehicle.subscriptionId}}</strong>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-4">
+            Cleaned By
+          </div>
+          <div class="col-md-4">
+            <strong>{{historyObj.cleanedBy}}</strong>
+          </div>
+
+        </div>
+        <div class="row">
+          <div class="col-md-4">
+            Cleaned At
+          </div>
+          <div class="col-md-4">
+            <strong>{{historyObj.cleanedAt | date: 'dd-MM-yyyy hh:mm'}}</strong>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-4">
+            Wash Id
+          </div>
+          <div class="col-md-4">
+            <strong>{{historyObj.washId }}</strong>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-4">
+            Remaining
+          </div>
+          <div class="col-md-4">
+            <strong>{{historyObj.vehicle.totalRemainingWash }}</strong>
+          </div>
+        </div>
+        <hr>
+      </div>
+      <a class="btn btn-primary btn-sm"
+              routerLink="/dashboard/my-plan">Back To My Plan</a>
+    </div>
+
+  </div>
+</div>

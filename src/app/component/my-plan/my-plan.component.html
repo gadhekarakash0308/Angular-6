@@ -1,0 +1,129 @@
+<h3 class="nofound">Active Subscription</h3>
+<div class="nofound" *ngIf="external.length < 1">
+  <h3>No Plan Subscribed</h3>
+</div>
+<table class="table table-bordered" *ngIf="external.length > 0">
+  <caption>External</caption>
+  <thead>
+    <tr>
+      <th scope="col">Model</th>
+      <th scope="col">Number</th>
+      <th scope="col">Parking Number</th>
+      <th scope="col">Plan Type</th>
+      <th scope="col">Total Amount</th>
+      <th scope="col">Total Wash</th>
+      <th scope="col">Remaining Wash</th>
+      <th scope="col">Status</th>
+      <th scope="col">Expected Start Date</th>
+      <th scope="col">Actual Start Date</th>
+      <th scope="col">End Date</th>
+      <th scope="col">Stop Subscription</th>
+      <th scope="col">Renew Subscription</th>
+      <th scope="col">View History</th>
+
+
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let vehicle of external">
+      <td>{{vehicle.model.model || vehicle.model}}</td>
+      <td>{{vehicle.number}}</td>
+      <td>{{vehicle.parking}}</td>
+      <td>{{vehicle.subscription.planType | titlecase}}</td>
+      <td>{{vehicle.subscription.totalAmount}}</td>
+      <td>{{vehicle.subscription.totalWash}}</td>
+      <td>{{vehicle.subscription.totalRemainingWash}}</td>
+      <td>{{vehicle.subscription.status}}</td>
+      <td>{{vehicle.subscription.expectedStartDate | date:"fullDate"}}</td>
+      <td>{{vehicle.subscription.actualStartDate | date:"fullDate"}}</td>
+      <td>{{vehicle.subscription.actualEndDate | date:"fullDate"}}</td>
+      <td>
+        <p *ngIf="vehicle.subscription.status.toLowerCase() != 'inactive' " data-placement="top" data-toggle="tooltip"
+          title="Stop Subscription" style="padding: 8px;" data-toggle="modal" data-target="#exampleModal">
+          <button class="btn btn-primary btn-xs"><span class="glyphicon glyphicon-pencil"
+              (click)=getCurrentObj(vehicle)></span></button></p>
+      </td>
+      <td>
+        <p *ngIf="vehicle.subscription.totalRemainingWash === 0 " data-placement="top" data-toggle="tooltip"
+          title="Renew Subscription" style="padding: 8px;">
+          <button id="rzp-button1" class="btn btn-success" (click)="initPay(vehicle);">Renew</button>    
+        </p>
+      </td>
+      <td>
+        <p data-placement="top" title="View History" style="padding: 8px;">
+          <a class="btn btn-primary btn-xs" [routerLink]="['/dashboard/history',vehicle.number]"><span
+              class="glyphicon glyphicon-circle-arrow-right"></span></a>
+        </p>
+      </td>
+      <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="exampleModalLabel">Stop Subscription</h5>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            <div class="modal-body">
+              Sure you wants to Stop Subscription??
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+              <button type="button" class="btn btn-danger" data-dismiss="modal"
+                (click)="stopSubscription()">Sure</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal fade" id="exampleModal_1" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="exampleModalLabel">Renew Subscription</h5>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            <div class="modal-body">
+              Sure you wants to Renew Subscription??
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+              <button type="button" class="btn btn-danger" data-dismiss="modal"
+                (click)="renewSubscription()">Sure</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </tr>
+  </tbody>
+</table>
+<table class="table table-bordered" *ngIf="internal.length > 0">
+  <caption>Internal</caption>
+  <thead>
+    <tr>
+      <th scope="col">Model</th>
+      <th scope="col">Number</th>
+      <th scope="col">Parking Number</th>
+      <th scope="col">Plan Type</th>
+      <th scope="col">Total Amount</th>
+      <th scope="col">Status</th>
+      <th scope="col">Payment Status</th>
+      <th scope="col">Expected Date</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let vehicle of internal">
+      <td>{{vehicle.model.model}}</td>
+      <td>{{vehicle.number}}</td>
+      <td>{{vehicle.parking}}</td>
+      <td>{{vehicle.planType | titlecase}}</td>
+      <td>{{vehicle.totalAmount}}</td>
+      <td>{{vehicle.status}}</td>
+      <td>{{vehicle.payment}}</td>
+      <td>{{vehicle.expectedStartDate | date:"fullDate"}}</td>
+    </tr>
+  </tbody>
+</table>
